@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101410">
+  <title>GUIDE GYM — Train with a plan</title>
+  <style>
+    :root{--bg:#0b0e0c;--panel:#141a16;--panel2:#1b241e;--line:#29352d;--text:#f1f5f0;--muted:#9aa79d;--lime:#b8f36b;--lime2:#d4ff9b;--danger:#ff8e8e;--radius:20px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#263b28 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer;border:0} .hidden{display:none!important}
+    .wrap{max-width:1100px;margin:auto;padding:22px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.12em}.mark{width:38px;height:38px;border-radius:13px;background:var(--lime);color:#10170e;display:grid;place-items:center;font-weight:1000;font-size:20px;box-shadow:0 0 30px #b8f36630}
+    .pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch;margin-bottom:22px}.hero-copy,.hero-art,.card{background:linear-gradient(145deg,#18211a,#111713);border:1px solid var(--line);border-radius:26px}
+    .hero-copy{padding:clamp(24px,5vw,48px)}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
+    h1{font-size:clamp(36px,7vw,68px);line-height:.98;letter-spacing:-.055em;margin:16px 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:470px}
+    .hero-art{min-height:280px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 40%,#405b36 0,#1a281c 34%,#111713 72%)}
+    .orb{width:190px;height:190px;border-radius:50%;border:1px solid #c8ff8a66;display:grid;place-items:center;box-shadow:0 0 70px #b8f36b20,inset 0 0 50px #b8f36b15;animation:float 5s ease-in-out infinite}
+    .orb span{font-size:92px;filter:drop-shadow(0 15px 18px #0008)}@keyframes float{50%{transform:translateY(-10px)}}
+    .btn{border-radius:14px;padding:12px 17px;font-weight:800;transition:transform .18s,filter .18s,background .18s}.btn:active{transform:scale(.97)}.primary{background:var(--lime);color:#10170e}.secondary{background:#263329;color:var(--text);border:1px solid #3a4b3d}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:20px}.card h3{margin:5px 0 8px}.stat{font-size:30px;font-weight:900;letter-spacing:-.04em}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}
+    .auth{max-width:470px;margin:35px auto;padding:26px}.auth h2{font-size:28px;margin:0 0 5px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input{width:100%;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#0e1410;color:var(--text);outline:none}.field input:focus{border-color:var(--lime)}
+    .full{width:100%;margin-top:10px}.divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:16px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+    .msg{padding:10px 12px;border-radius:12px;background:#263329;color:var(--lime2);font-size:13px;margin:12px 0}.msg.error{background:#3a2222;color:var(--danger)}.link{background:none;color:var(--lime);padding:8px 0;text-decoration:underline}
+    .workout{display:flex;gap:14px;align-items:center}.exercise-icon{width:58px;height:58px;border-radius:17px;background:#263b29;display:grid;place-items:center;font-size:28px;flex:none}.workout-info{flex:1}.workout-info p{margin:2px 0;color:var(--muted);font-size:13px}.workout .btn{white-space:nowrap}
+    .progress{height:9px;background:#29352d;border-radius:99px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .4s}
+    .guide{padding:24px}.stepnum{font-size:12px;color:var(--lime);font-weight:900;letter-spacing:.15em}.guide-visual{height:155px;border-radius:18px;background:radial-gradient(circle,#405b36,#18231b 65%);display:grid;place-items:center;font-size:70px;margin:14px 0}
+    footer{text-align:center;color:#718075;font-size:12px;margin-top:35px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.grid{grid-template-columns:1fr}.wrap{padding:16px 13px 45px}.top{margin-bottom:18px}.workout{align-items:flex-start;flex-wrap:wrap}.workout .btn{margin-left:72px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">G</div><span>GUIDE GYM</span></div>
+    <div class="pill" id="status">Firebase not connected</div>
+  </header>
+
+  <main id="authView">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">A calmer way to get stronger</div>
+        <h1>MOVE WITH<br><span style="color:var(--lime)">PURPOSE.</span></h1>
+        <p>Simple step-by-step workout guides, steady progress, and a plan you can follow at your own pace.</p>
+        <div class="actions"><button class="btn primary" id="showSignup">Create account</button><button class="btn secondary" id="showLogin">Log in</button></div>
+      </div>
+      <div class="hero-art"><div class="orb"><span>🏋️</span></div></div>
+    </section>
+    <section class="card auth" id="authCard">
+      <h2 id="authTitle">Welcome to GUIDE GYM</h2><div class="muted" id="authSubtitle">Sign in to save your training progress.</div>
+      <div id="nameField" class="field hidden"><label for="displayName">YOUR NAME</label><input id="displayName" autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+      <div id="authMessage" class="msg hidden" role="status"></div>
+      <button class="btn primary full" id="emailAction">Log in with email</button>
+      <button class="btn secondary full" id="googleAction">Continue with Google</button>
+      <div class="divider">OR</div>
+      <button class="link" id="forgotAction">Forgot password?</button>
+      <div class="muted" style="font-size:13px;margin-top:8px" id="switchText">New here? <button class="link" id="switchMode">Create an account</button></div>
+    </section>
+  </main>
+
+  <main id="appView" class="hidden">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">YOUR TRAINING SPACE</div>
+        <h1>ONE STEP.<br><span style="color:var(--lime)">EVERY DAY.</span></h1>
+        <p id="welcome">Welcome back. Your next step starts here.</p>
+        <div class="actions"><button class="btn primary" id="browseWorkouts">Explore workouts</button><button class="btn ghost" id="logout">Log out</button></div>
+      </div>
+      <div class="hero-art"><div class="orb"><span>⚡</span></div></div>
+    </section>
+    <div class="section-head"><h2>Your overview</h2><span class="pill">Saved to your account</span></div>
+    <section class="grid">
+      <div class="card"><div class="muted">Completed sessions</div><div class="stat" id="sessionCount">0</div><div class="muted">Keep building your routine</div></div>
+      <div class="card"><div class="muted">Training level</div><div class="stat" style="font-size:23px">Starter</div><div class="muted">Build consistency first</div></div>
+      <div class="card"><div class="muted">Weekly momentum</div><div class="stat" id="momentum">0%</div><div class="progress"><span id="momentumBar"></span></div></div>
+    </section>
+    <div class="section-head" id="workouts"><h2>Choose your workout</h2><span class="muted">Beginner friendly</span></div>
+    <section class="grid">
+      <article class="card workout"><div class="exercise-icon">🧘</div><div class="workout-info"><h3>Mobility reset</h3><p>5 steps · 8–10 min · Easy</p></div><button class="btn secondary" data-guide="mobility">Start</button></article>
+      <article class="card workout"><div class="exercise-icon">💪</div><div class="workout-info"><h3>Full-body basics</h3><p>5 steps · 15 min · Easy</p></div><button class="btn secondary" data-guide="basics">Start</button></article>
+      <article class="card workout"><div class="exercise-icon">🚶</div><div class="workout-info"><h3>Active recovery</h3><p>4 steps · 10–20 min · Easy</p></div><button class="btn secondary" data-guide="recovery">Start</button></article>
+    </section>
+    <section id="guidePanel" class="card guide hidden" style="margin-top:18px">
+      <div class="stepnum" id="guideStep">STEP 1 OF 5</div><h2 id="guideTitle">Get ready</h2><div class="guide-visual" id="guideEmoji">🌿</div><p id="guideText" class="muted"></p>
+      <div class="actions"><button class="btn ghost" id="prevStep">Back</button><button class="btn primary" id="nextStep">Next step</button></div>
+    </section>
+  </main>
+  <footer>GUIDE GYM · Train steadily. Rest well. Progress at your pace.</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+/* STEP 7: Replace the placeholder values below with your own Firebase Web App config. */
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_AUTH_DOMAIN",
+  projectId: "guide-gym",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+const $ = id => document.getElementById(id);
+let auth = null, db = null, mode = "login", currentUser = null, activeGuide = null, stepIndex = 0;
+const guides = {
+  mobility:[
+    ["Breathe and settle","🌿","Stand comfortably, relax your shoulders, and take a few calm breaths."],
+    ["Shoulder circles","🔄","Make small, comfortable circles with your shoulders. Move slowly."],
+    ["Gentle torso turns","↔️","Turn your upper body gently from side to side without forcing the movement."],
+    ["Hip circles","⭕","Place your hands on your hips and make controlled, comfortable circles."],
+    ["Easy finish","✨","Walk gently for a moment and notice how your body feels."]
+  ],
+  basics:[
+    ["Warm up","🔥","March in place gently for 2 minutes. Keep the movement comfortable."],
+    ["Chair squats","🪑","Stand in front of a stable chair. Sit back with control, then stand. Try 6–8 comfortable repetitions."],
+    ["Wall push-ups","💪","Place your hands on a wall at chest height. Bend your elbows, then press away. Try 6–8 repetitions."],
+    ["Glute bridge","🌉","Lie on your back with knees bent. Lift your hips comfortably, pause, then lower. Try 6–8 repetitions."],
+    ["Cool down","🌙","Walk slowly and breathe normally for 2 minutes."]
+  ],
+  recovery:[
+    ["Start easy","🚶","Walk at a relaxed pace for 3 minutes."],
+    ["Gentle stretch","🌱","Stretch your calves and shoulders lightly. Avoid bouncing or forcing a stretch."],
+    ["Slow breathing","☁️","Breathe slowly and comfortably for one minute."],
+    ["Finish","✨","Take a short easy walk, then rest and hydrate."]
+  ]
+};
+function message(text,error=false){$("authMessage").textContent=text;$("authMessage").classList.remove("hidden","error");if(error)$("authMessage").classList.add("error")}
+function clearMessage(){$("authMessage").classList.add("hidden")}
+function setMode(next){mode=next;clearMessage();const signup=mode==="signup";$("authTitle").textContent=signup?"Create your account":"Welcome to GUIDE GYM";$("authSubtitle").textContent=signup?"Set up your profile to save your progress.":"Sign in to save your training progress.";$("nameField").classList.toggle("hidden",!signup);$("emailAction").textContent=signup?"Create account":"Log in with email";$("switchText").innerHTML=signup?'Already have an account? <button class="link" id="switchMode">Log in</button>':'New here? <button class="link" id="switchMode">Create an account</button>'; $("switchMode").onclick=()=>setMode(signup?"login":"signup")}
+$("showSignup").onclick=()=>{setMode("signup");$("authCard").scrollIntoView({behavior:"smooth"})};
+$("showLogin").onclick=()=>{setMode("login");$("authCard").scrollIntoView({behavior:"smooth"})};
+$("switchMode").onclick=()=>setMode("signup");
+function validConfig(){return firebaseConfig.apiKey!=="PASTE_YOUR_API_KEY" && firebaseConfig.authDomain!=="PASTE_YOUR_AUTH_DOMAIN" && firebaseConfig.appId!=="PASTE_YOUR_APP_ID"}
+try{if(validConfig()){firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);$("status").textContent="Firebase connected"}else{$("status").textContent="Add Firebase config"}}
+catch(e){$("status").textContent="Firebase setup error";console.error(e)}
+$("emailAction").onclick=async()=>{
+ clearMessage();if(!auth)return message("Add your Firebase Web App configuration first.",true);
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password)return message("Enter your email and password.",true);
+ try{
+  if(mode==="signup"){const name=$("displayName").value.trim();if(!name)return message("Please enter your name.",true);if(password.length<6)return message("Use a password with at least 6 characters.",true);
+   const cred=await auth.createUserWithEmailAndPassword(email,password);await cred.user.updateProfile({displayName:name});await db.collection("users").doc(cred.user.uid).set({displayName:name,email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),sessions:0},{merge:true});await cred.user.sendEmailVerification();message("Account created! A verification email has been sent. Check your inbox.");}
+  else{await auth.signInWithEmailAndPassword(email,password)}
+ }catch(e){message(friendlyError(e),true)}
+};
+$("googleAction").onclick=async()=>{clearMessage();if(!auth)return message("Add your Firebase Web App configuration first.",true);try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithRedirect(provider)}catch(e){message(friendlyError(e),true)}};
+$("forgotAction").onclick=async()=>{clearMessage();if(!auth)return message("Add your Firebase Web App configuration first.",true);const email=$("email").value.trim();if(!email)return message("Enter your email address first.",true);try{await auth.sendPasswordResetEmail(email);message("Password reset email sent. Check your inbox.")}catch(e){message(friendlyError(e),true)}};
+$("logout").onclick=()=>auth&&auth.signOut();
+function friendlyError(e){const map={"auth/email-already-in-use":"That email already has an account.","auth/invalid-email":"That email address looks invalid.","auth/weak-password":"Choose a stronger password (at least 6 characters).","auth/user-not-found":"No account was found for that email.","auth/wrong-password":"The password is incorrect.","auth/invalid-credential":"Email or password is incorrect.","auth/popup-blocked":"Google sign-in was blocked. Please try again.","auth/unauthorized-domain":"Add this website's domain to Firebase Authentication → Settings → Authorized domains."};return map[e.code]||e.message||"Something went wrong. Please try again."}
+async function showUser(user){currentUser=user;$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("welcome").textContent=`Welcome${user.displayName?", "+user.displayName:" back"}. Your next step starts here.`;try{const ref=db.collection("users").doc(user.uid);const snap=await ref.get();if(!snap.exists)await ref.set({displayName:user.displayName||"",email:user.email||"",createdAt:firebase.firestore.FieldValue.serverTimestamp(),sessions:0},{merge:true});const data=(await ref.get()).data()||{};$("sessionCount").textContent=data.sessions||0;$("momentum").textContent=Math.min(100,(data.sessions||0)*20)+"%";$("momentumBar").style.width=Math.min(100,(data.sessions||0)*20)+"%"}catch(e){console.error(e)}}
+if(auth){auth.getRedirectResult().catch(e=>message(friendlyError(e),true));auth.onAuthStateChanged(user=>{if(user)showUser(user);else{$("appView").classList.add("hidden");$("authView").classList.remove("hidden");currentUser=null}})}
+function renderGuide(){const list=guides[activeGuide];if(!list)return;const item=list[stepIndex];$("guideStep").textContent=`STEP ${stepIndex+1} OF ${list.length}`;$("guideTitle").textContent=item[0];$("guideEmoji").textContent=item[1];$("guideText").textContent=item[2];$("prevStep").disabled=stepIndex===0;$("prevStep").style.opacity=stepIndex===0?".4":"1";$("nextStep").textContent=stepIndex===list.length-1?"Complete workout":"Next step"}
+document.querySelectorAll("[data-guide]").forEach(btn=>btn.onclick=()=>{activeGuide=btn.dataset.guide;stepIndex=0;$("guidePanel").classList.remove("hidden");renderGuide();$("guidePanel").scrollIntoView({behavior:"smooth",block:"start"})});
+$("prevStep").onclick=()=>{if(stepIndex>0){stepIndex--;renderGuide()}};
+$("nextStep").onclick=async()=>{const list=guides[activeGuide];if(stepIndex<list.length-1){stepIndex++;renderGuide();return}try{if(currentUser){const ref=db.collection("users").doc(currentUser.uid);await ref.set({sessions:firebase.firestore.FieldValue.increment(1),lastWorkout:activeGuide,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});const data=(await ref.get()).data();$("sessionCount").textContent=data.sessions||0;$("momentum").textContent=Math.min(100,data.sessions*20)+"%";$("momentumBar").style.width=Math.min(100,data.sessions*20)+"%"}$("guideTitle").textContent="Workout complete!";$("guideStep").textContent="NICE WORK";$("guideEmoji").textContent="🏆";$("guideText").textContent="You completed this guide. Take a moment to cool down and recover."; $("nextStep").textContent="Close guide";$("nextStep").onclick=()=>{$("guidePanel").classList.add("hidden");$("nextStep").onclick=finishStep}}catch(e){$("guideText").textContent="Workout finished, but progress could not be saved. Check your connection."}};
+function finishStep(){const list=guides[activeGuide];if(stepIndex<list.length-1){stepIndex++;renderGuide()}}
+$("browseWorkouts").onclick=()=>$("workouts").scrollIntoView({behavior:"smooth"});
+</script>
+</body>
+</html>
